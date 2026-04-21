@@ -4,7 +4,7 @@ from ultralytics import YOLO
 
 
 class ObjectTracker:
-    def __init__(self, model_path="yolov8s.pt", conf_threshold=0.1):
+    def __init__(self, model_path="yolo11l.pt", conf_threshold=0.05):
         self.model = YOLO(model_path)
         self.conf_threshold = conf_threshold
         self.target_classes = [2, 3, 5, 7]
@@ -61,7 +61,7 @@ class ObjectTracker:
                     cv2.line(frame, curr, future[-1], (0, 255, 255), 2)
                     cv2.circle(frame, future[-1], 4, (0, 0, 255), -1)
 
-            cv2.imshow("Filtered Detection", frame)
+            cv2.imshow("High Precision Tracking", frame)
             if cv2.waitKey(delay) & 0xFF == ord('q'):
                 break
 
