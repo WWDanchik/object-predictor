@@ -25,7 +25,7 @@ class ObjectTracker:
                 tracker="bytetrack.yaml",
                 verbose=False,
                 conf=self.conf_threshold,
-                imgsz=640
+                imgsz=1280
             )
 
             active_ids = []
